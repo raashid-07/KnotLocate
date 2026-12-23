@@ -1,0 +1,45 @@
+(function () {
+  const Browser = globalThis.LocationGuard.Browser;
+
+  Browser.log('faq loading');
+
+  Browser.init('options');
+  Browser.rpc.register('getState', function (tabId) {
+    return null;
+  });
+
+  const $ = globalThis.jQuery;
+  $.mobile.ajaxEnabled = false;
+  $.mobile.linkBindingEnabled = false;
+
+  function openHash() {
+    $('#faq-' + location.hash.substr(1)).collapsible('expand');
+  }
+
+  $(document).ready(function () {
+    $('#left-panel').panel().enhanceWithin();
+
+    $(document).on('swiperight', function (e) {
+      if ($('#left-panel').css('visibility') !== 'visible') $('#left-panel').panel('open');
+    });
+
+    $("#faq [data-role='collapsible']").collapsible({
+      collapse: function (event, ui) {
+        $(this).children().next().slideUp(150);
+      },
+      expand: function (event, ui) {
+        location.hash = '#' + $(this).attr('id').substr(4);
+
+        $(this).children().next().hide();
+        $(this).children().next().slideDown(150);
+      },
+    });
+
+    $('#lgIcon').addClass(Browser.capabilities.permanentIcon() ? 'lg-icon-browseraction' : 'lg-icon-pageaction');
+
+    $(window).on('hashchange', openHash);
+
+    if (location.hash) openHash();
+    else location.hash = '#general';
+  });
+})();

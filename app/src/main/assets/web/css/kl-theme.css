@@ -1,0 +1,387 @@
+@font-face {
+  font-family: 'KL Sans';
+  src: url('../fonts/PlusJakartaSans.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: block;
+}
+/* KNOTLOCATE look for the settings, popup and FAQ pages (jQuery Mobile underneath).
+   The app sets data-theme="light" or "dark" on <html> before the page paints. */
+:root {
+  --bg: #f3f5f9; --surface: #ffffff; --surface2: #edf0f6; --border: #e1e6ef;
+  --text: #0f172a; --muted: #5b6577; --accent: #0d9488; --accent-soft: #d7f4f0; --on-accent: #ffffff;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+[data-theme='dark'] {
+  --bg: #0b1220; --surface: #131c2e; --surface2: #1b263b; --border: #263248;
+  --text: #e8edf7; --muted: #94a1b9; --accent: #2dd4bf; --accent-soft: #12383a; --on-accent: #04201c;
+  --shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+}
+
+html, body, .ui-page, .ui-page-theme-a, .ui-content, .ui-panel-wrapper {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  text-shadow: none !important;
+  font-family: 'KL Sans', system-ui, sans-serif !important;
+}
+.ui-body-a, .ui-page-theme-a .ui-body-inherit, .ui-page-theme-a a, .ui-page-theme-a label, .ui-page-theme-a p, .ui-page-theme-a li {
+  color: var(--text); text-shadow: none !important;
+}
+.ui-page-theme-a a:not(.ui-btn) { color: var(--accent); }
+.small-font, p.small-font { color: var(--muted) !important; }
+
+/* headers */
+.ui-header, .ui-bar-a, .ui-page-theme-a .ui-bar-inherit {
+  background: var(--bg) !important; border: 0 !important; color: var(--text) !important; text-shadow: none !important;
+}
+.ui-header { position: relative !important; z-index: 20 !important; height: 64px !important; min-height: 64px !important; overflow: visible !important; margin: 0 !important; }
+.ui-header .ui-title {
+  font-size: 0.8rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase;
+  margin: 0 64px !important; padding: 0 !important; line-height: 64px !important; min-height: 64px !important;
+  color: var(--muted) !important; text-align: center !important; overflow: visible !important; white-space: nowrap;
+}
+.ui-header .ui-btn-icon-notext, .ui-header a.ui-btn-icon-notext {
+  position: absolute !important; top: 12px !important; left: 16px !important; width: 40px !important; height: 40px !important;
+  margin: 0 !important; border-radius: 20px !important; background: var(--surface) !important;
+  border: 1px solid var(--border) !important; box-shadow: var(--shadow) !important;
+}
+
+/* breathing room: every page gets the same side margins and a gap under the header */
+.ui-content, .ui-content.no-vert-space { padding: 34px 16px 40px !important; }
+.ui-content.no-space { padding: 18px 0 0 !important; }
+#faq .ui-content { padding: 34px 16px 48px !important; }
+.ui-content label, .ui-content > p, .ui-content select { margin-top: 0; }
+#options .ui-content > *:first-child, #options .ui-content { line-height: 1.5; }
+select, .ui-select { margin: 6px 0 14px !important; }
+.ui-controlgroup { margin: 14px 0 !important; }
+.ui-controlgroup > .ui-btn, .ui-controlgroup .ui-checkbox, .ui-controlgroup .ui-radio { margin-bottom: 10px !important; }
+.ui-checkbox label { padding: 14px 16px 14px 48px !important; }
+.ui-checkbox label p.small-font { margin: 4px 0 0 !important; line-height: 1.4; white-space: normal; }
+
+/* buttons and cards */
+.ui-btn, .ui-page-theme-a .ui-btn, .ui-controlgroup > .ui-btn {
+  background: var(--surface) !important; color: var(--text) !important; text-shadow: none !important;
+  border: 1px solid var(--border) !important; box-shadow: var(--shadow) !important;
+  border-radius: 16px !important; font-weight: 600 !important; font-size: 0.95rem !important;
+}
+.ui-btn-icon-notext { box-shadow: none !important; background: transparent !important; border: 0 !important; }
+.ui-btn.ui-btn-active, .ui-page-theme-a .ui-btn.ui-btn-active, .ui-btn-active {
+  background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--accent) !important;
+}
+.ui-controlgroup { margin: 0.9em 0; }
+.ui-controlgroup > .ui-btn, .ui-controlgroup .ui-checkbox label, .ui-controlgroup .ui-radio label { margin: 0 0 8px !important; border-radius: 16px !important; }
+.ui-controlgroup-controls { box-shadow: none !important; }
+
+/* checkboxes and radios */
+.ui-checkbox label, .ui-radio label { background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text) !important; }
+.ui-checkbox label.ui-checkbox-on:after, .ui-radio label.ui-radio-on:after { background-color: var(--accent) !important; border-color: var(--accent) !important; }
+.ui-radio-on:after, .ui-checkbox-on:after { background-color: var(--accent) !important; }
+.ui-radio label.ui-radio-on, .ui-checkbox label.ui-checkbox-on { border-color: var(--accent) !important; }
+
+/* lists */
+.ui-listview > li, .ui-listview > .ui-li-static, .ui-listview > li.ui-li-has-alt > a.ui-btn {
+  background: var(--surface) !important; border-color: var(--border) !important; color: var(--text) !important; text-shadow: none !important;
+}
+.ui-listview > li > a.ui-btn { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; font-weight: 600 !important; }
+.ui-listview { margin: 12px 0 !important; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+.ui-listview > li.menu-title, .ui-li-divider { background: var(--surface2) !important; color: var(--muted) !important; border: 0 !important; }
+
+/* form fields */
+.ui-input-text input, .ui-input-search input, .ui-select .ui-btn, .ui-textinput {
+  background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important;
+  border-radius: 14px !important; box-shadow: none !important; text-shadow: none !important;
+}
+.ui-slider-track { background: var(--surface2) !important; border: 0 !important; box-shadow: none !important; }
+.ui-slider-bg, .ui-btn-active.ui-slider-bg { background: var(--accent) !important; }
+.ui-slider-handle { background: var(--surface) !important; border: 2px solid var(--accent) !important; box-shadow: var(--shadow) !important; }
+.ui-slider-input { background: var(--surface) !important; color: var(--text) !important; border-radius: 12px !important; }
+
+/* FAQ accordions */
+.ui-collapsible-heading-toggle, .ui-collapsible-heading-toggle.ui-btn { background: var(--surface) !important; color: var(--text) !important; border-radius: 16px !important; }
+.ui-collapsible-content { background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text) !important; border-radius: 0 0 16px 16px; }
+.ui-collapsible { margin: 0 0 10px !important; }
+.ui-collapsible-collapsed .ui-collapsible-heading-toggle { border-radius: 16px !important; }
+
+/* side panel and popups */
+.ui-panel, .ui-panel-inner { background: var(--surface) !important; border-color: var(--border) !important; }
+.ui-panel .ui-listview { box-shadow: none; border-radius: 0; margin: 0 !important; }
+.ui-popup { border-radius: 18px !important; }
+.ui-popup, .ui-popup-container .ui-controlgroup { background: var(--surface) !important; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important; }
+.ui-popup-screen.in { opacity: 0.55 !important; background: #000 !important; }
+
+/* icons are drawn black: lift them to white in the dark theme */
+[data-theme='dark'] .ui-icon-bars:after, [data-theme='dark'] .ui-btn:after, [data-theme='dark'] .ui-listview .ui-icon:after { filter: invert(1); }
+[data-theme='dark'] .ui-btn.ui-btn-active:after { filter: none; }
+[data-theme='dark'] .ui-checkbox label:after, [data-theme='dark'] .ui-radio label:after { filter: none; }
+
+/* map on the fixed-location tab */
+.leaflet-container { background: var(--surface2) !important; border-radius: 0; }
+.leaflet-bar a { background: var(--surface) !important; color: var(--text) !important; border-color: var(--border) !important; }
+[data-theme='dark'] .leaflet-bar a > span, [data-theme='dark'] .leaflet-bar a > i { filter: invert(1); }
+[data-theme='dark'] .leaflet-control-locate a { background-blend-mode: normal; }
+[data-theme='dark'] .leaflet-control-locate a .leaflet-control-locate-location-arrow,
+[data-theme='dark'] .leaflet-control-locate a span { filter: invert(1) brightness(1.2); }
+[data-theme='dark'] .leaflet-bar a.leaflet-control-locate-icon, [data-theme='dark'] .leaflet-control-locate a[title] { filter: none; }
+[data-theme='dark'] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface) !important; color: var(--text) !important; }
+
+/* tidy scrollbars and focus rings */
+* { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--accent-soft); }
+
+/* checkboxes and radios stay visible when off, in both themes */
+.ui-checkbox label.ui-checkbox-off:after, .ui-radio label.ui-radio-off:after {
+  background: var(--surface2) !important; border: 2px solid var(--muted) !important; border-radius: 7px !important; opacity: 1 !important;
+}
+.ui-radio label.ui-radio-off:after { border-radius: 50% !important; }
+.ui-checkbox label.ui-checkbox-on:after { background-color: var(--accent) !important; border: 2px solid var(--accent) !important; border-radius: 7px !important; }
+
+/* the original stylesheet pulls content up under the header; undo that so nothing overlaps or clips */
+.ui-content, .ui-content.no-space, .ui-content.no-vert-space { margin-top: 0 !important; }
+.ui-page, .ui-panel-wrapper { overflow: visible; }
+
+/* privacy levels: the Low / Medium / High switch gets side margins like every other card */
+.ui-content.no-space > .ui-controlgroup, .ui-content.no-space > div[data-role='controlgroup'] { margin: 0 16px 12px !important; }
+.ui-content.no-space .ui-controlgroup-horizontal .ui-btn { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.ui-content.no-space .ui-controlgroup-horizontal .ui-btn:first-child { border-radius: 16px 0 0 16px !important; }
+.ui-content.no-space .ui-controlgroup-horizontal .ui-btn:last-child { border-radius: 0 16px 16px 0 !important; }
+
+/* Low / Medium / High: a rounded segmented control inside the page margins */
+#activeLevel.ui-navbar {
+  margin: 0 16px 14px !important; padding: 4px !important; background: var(--surface) !important;
+  border: 1px solid var(--border) !important; border-radius: 20px !important; box-shadow: var(--shadow) !important; overflow: hidden;
+}
+#activeLevel .ui-navbar ul, #activeLevel ul { display: flex !important; margin: 0 !important; padding: 0 !important; }
+#activeLevel li { flex: 1 1 0 !important; width: auto !important; float: none !important; border: 0 !important; background: transparent !important; }
+#activeLevel a.ui-btn {
+  margin: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important;
+  border-radius: 16px !important; padding: 12px 0 !important; text-align: center !important;
+}
+#activeLevel a.ui-btn-active { background: var(--accent) !important; color: var(--on-accent) !important; }
+#levels .ui-bar { padding: 0 20px 14px !important; }
+
+/* saved locations card on the fixed-location page */
+#fixedPosBookmarks { margin: 12px 16px !important; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface); }
+#fixedPosBookmarks .ui-collapsible-heading-toggle { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
+#fixedPosBookmarks .ui-collapsible-content { border: 0 !important; padding: 8px 16px 16px !important; }
+.ui-content.no-space > .ui-controlgroup { margin: 12px 16px 24px !important; }
+
+/* FAQ answers: comfortable reading size */
+.ui-collapsible-content { font-size: 0.95rem !important; line-height: 1.65 !important; padding: 6px 18px 18px !important; }
+.ui-collapsible-content p { margin: 0 0 12px !important; }
+.ui-collapsible-content a { font-weight: 600; }
+
+/* dark map: the locate button keeps its icon centred (invert the whole button, not just a part of it) */
+[data-theme='dark'] .leaflet-bar a > span, [data-theme='dark'] .leaflet-bar a > i,
+[data-theme='dark'] .leaflet-control-locate a .leaflet-control-locate-location-arrow,
+[data-theme='dark'] .leaflet-control-locate a span { filter: none !important; }
+[data-theme='dark'] .leaflet-control-locate a { filter: invert(1) hue-rotate(180deg); background-color: #e4e9f1 !important; }
+
+/* ---- typography: one family everywhere, weights tuned for a calm, premium feel ---- */
+button, input, select, textarea, .ui-btn, .ui-input-text input, .ui-select .ui-btn, .ui-title, .ui-listview li, label {
+  font-family: 'KL Sans', system-ui, sans-serif !important;
+  letter-spacing: 0.004em;
+  word-spacing: 0.08em;
+}
+.ui-content { font-size: 0.95rem; line-height: 1.55; letter-spacing: 0.004em; word-spacing: 0.08em; }
+.ui-btn, .ui-collapsible-heading-toggle { font-weight: 600 !important; }
+b, strong { font-weight: 700; }
+
+/* ---- rhythm: every control sits in an even 12 px stack ---- */
+.ui-controlgroup { margin: 12px 0 !important; }
+.ui-controlgroup-controls { margin: 0 !important; width: 100% !important; }
+.ui-controlgroup-controls > .ui-btn,
+.ui-controlgroup-controls > .ui-checkbox,
+.ui-controlgroup-controls > .ui-radio,
+.ui-controlgroup-controls > button,
+.ui-controlgroup > .ui-btn,
+.ui-controlgroup > button { margin: 0 0 12px !important; }
+.ui-controlgroup-controls > :last-child, .ui-controlgroup > :last-child { margin-bottom: 0 !important; }
+.ui-content button.ui-btn, .ui-controlgroup-controls > .ui-btn {
+  padding: 17px 20px !important; line-height: 1.25 !important; min-height: 54px; box-sizing: border-box; text-align: center;
+}
+.ui-checkbox label { padding: 17px 18px 17px 52px !important; min-height: 54px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+.ui-checkbox label:after, .ui-radio label:after { top: 50% !important; margin-top: -11px !important; left: 18px !important; }
+
+/* ---- dropdown: label perfectly centred, arrow tucked into the right edge ---- */
+.ui-select { margin: 4px 0 18px !important; }
+.ui-select .ui-btn {
+  padding: 0 46px 0 20px !important; height: 54px !important; min-height: 54px !important; box-sizing: border-box;
+  display: flex !important; align-items: center !important; justify-content: center !important; text-align: center;
+}
+.ui-select .ui-btn > span:first-child { display: block !important; padding: 0 !important; margin: 0 !important; line-height: 1.2 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-select .ui-btn:after { right: 16px !important; top: 50% !important; margin-top: -11px !important; }
+/* The invisible native <select> sits inside the button. Its global 6px/14px margin made it poke out of the
+   button's clipped box, so focusing it (after you pick an item) scrolled the button ~6px and pushed the label
+   and arrow up. Keep it exactly inside the box, and make the box unscrollable. */
+.ui-select .ui-btn { overflow: clip !important; }
+.ui-select .ui-btn select { margin: 0 !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; max-height: 100% !important; }
+.ui-content > label.ui-select, .ui-content > label[for='defaultLevel'] { margin-bottom: 6px; }
+
+/* ---- FAQ: one calm card per question, with the answer opening inside it ---- */
+#faq { --body: #334155; }
+[data-theme='dark'] #faq { --body: #c5cee3; }
+
+#faq .ui-content { padding: 16px 16px 56px !important; }
+#faq .ui-content::before {
+  content: 'Help & answers'; display: block; margin: 6px 4px 6px;
+  font-size: 1.75rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; color: var(--text);
+}
+#faq [data-role='collapsibleset']::before {
+  content: 'How KNOTLOCATE protects your location, in plain words.'; display: block; margin: 0 4px 22px;
+  font-size: 0.92rem; line-height: 1.5; color: var(--muted);
+}
+
+#faq .ui-collapsible {
+  margin: 0 0 12px !important; background: var(--surface); border: 1px solid var(--border) !important;
+  border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#faq .ui-collapsible:not(.ui-collapsible-collapsed) {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border)) !important;
+  box-shadow: var(--shadow), inset 4px 0 0 var(--accent);
+}
+#faq .ui-collapsible-heading { margin: 0 !important; }
+#faq .ui-collapsible-heading-toggle, #faq .ui-collapsible-heading-toggle.ui-btn {
+  position: relative; margin: 0 !important; padding: 19px 62px 19px 20px !important; min-height: 0 !important;
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+  font-size: 1rem !important; font-weight: 650 !important; line-height: 1.38 !important; letter-spacing: -0.005em;
+  color: var(--text) !important; text-align: left !important;
+}
+#faq .ui-collapsible-heading-toggle.ui-btn:active { background: var(--surface2) !important; }
+
+/* round chevron badge on the right; it fills with the accent colour and flips when the answer is open */
+#faq .ui-collapsible-heading-toggle.ui-btn:after {
+  content: '' !important; display: block; position: absolute; left: auto !important; right: 16px !important;
+  top: 50% !important; margin: -15px 0 0 0 !important; width: 30px !important; height: 30px !important;
+  border-radius: 50% !important; filter: none !important; opacity: 1 !important; box-shadow: none !important;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat !important;
+  transition: transform 0.25s ease, background-color 0.2s ease;
+}
+[data-theme='dark'] #faq .ui-collapsible-heading-toggle.ui-btn:after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+}
+#faq .ui-collapsible:not(.ui-collapsible-collapsed) > .ui-collapsible-heading > .ui-collapsible-heading-toggle.ui-btn:after {
+  transform: rotate(180deg); background-color: var(--accent) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+}
+[data-theme='dark'] #faq .ui-collapsible:not(.ui-collapsible-collapsed) > .ui-collapsible-heading > .ui-collapsible-heading-toggle.ui-btn:after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304201c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+}
+
+/* the answer */
+#faq .ui-collapsible-content {
+  margin: 0 20px !important; padding: 16px 0 6px !important; background: transparent !important;
+  border: 0 !important; border-top: 1px solid var(--border) !important; border-radius: 0 !important;
+  font-size: 0.9rem !important; line-height: 1.72 !important; color: var(--body) !important;
+  animation: klFaqIn 0.28s ease both;
+}
+@keyframes klFaqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+#faq .ui-collapsible-content p { margin: 0 0 14px !important; color: var(--body) !important; }
+#faq .ui-collapsible-content b, #faq .ui-collapsible-content strong { color: var(--text); font-weight: 700; }
+#faq .ui-collapsible-content a {
+  color: var(--accent) !important; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px;
+  text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+/* ---- text fields: ONE border. jQuery Mobile draws a box (.ui-input-text) around the input; the box is the field,
+   the input inside is plain. Focus shows a soft accent ring instead of the default glow. ---- */
+.ui-input-text, .ui-input-search {
+  background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 14px !important;
+  box-shadow: none !important; margin: 4px 0 16px !important; overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.ui-input-text input, .ui-input-search input {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  color: var(--text) !important; min-height: 52px !important; height: 52px; padding: 0 18px !important;
+  font-size: 0.95rem; letter-spacing: 0.005em; caret-color: var(--accent);
+}
+.ui-input-text.ui-focus, .ui-input-search.ui-focus {
+  border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+.ui-input-text input::placeholder, .ui-input-search input::placeholder { color: var(--muted); opacity: 0.75; }
+
+/* ---- Saved locations: Save new / Update / Delete as three equal, separate buttons ----
+   (jQuery Mobile joins them into one strip that only stretches to its contents.) */
+#fixedPosBookmarks .ui-controlgroup-horizontal { display: block !important; margin: 4px 0 6px !important; }
+#fixedPosBookmarks .ui-controlgroup-horizontal .ui-controlgroup-controls {
+  display: flex !important; gap: 10px; width: 100% !important; margin: 0 !important; box-shadow: none !important;
+}
+#fixedPosBookmarks .ui-controlgroup-horizontal .ui-controlgroup-controls::before,
+#fixedPosBookmarks .ui-controlgroup-horizontal .ui-controlgroup-controls::after { display: none !important; }
+#fixedPosBookmarks .ui-controlgroup-horizontal .ui-controlgroup-controls > .ui-btn {
+  flex: 1 1 0; min-width: 0; float: none !important; margin: 0 !important; width: auto !important;
+  height: 48px !important; min-height: 48px !important; padding: 0 8px !important; border-radius: 14px !important;
+  display: flex !important; align-items: center; justify-content: center; box-sizing: border-box;
+  background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important;
+  box-shadow: none !important; font-size: 0.92rem !important; font-weight: 650 !important; white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+#fixedPosBookmarks .ui-controlgroup-horizontal .ui-controlgroup-controls > .ui-btn:active { transform: scale(0.97); }
+#fixedPosBookmarks #saveFixedPosBookmark { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--accent) !important; }
+#fixedPosBookmarks #deleteFixedPosBookmark { color: #dc2626 !important; }
+[data-theme='dark'] #fixedPosBookmarks #deleteFixedPosBookmark { color: #f87171 !important; }
+#fixedPosBookmarks .ui-controlgroup-horizontal .ui-controlgroup-controls > .ui-btn[disabled] { opacity: 0.42 !important; }
+
+/* ---- side menu: the row for the page you are on ----
+   jQuery Mobile marks it "active" and paints its text in the on-accent colour, but menu rows have a transparent
+   background, so the label vanished (white on white). Give it a soft highlight, an accent edge and readable text. */
+.ui-panel .ui-listview > li > a.ui-btn.ui-btn-active {
+  background: var(--accent-soft) !important; color: var(--text) !important; font-weight: 700 !important;
+  box-shadow: inset 4px 0 0 var(--accent) !important;
+}
+.ui-panel .ui-listview > li > a.ui-btn.ui-btn-active:after { filter: none; }
+[data-theme='dark'] .ui-panel .ui-listview > li > a.ui-btn.ui-btn-active:after { filter: invert(1) !important; }
+
+/* ---- side menu, premium: rounded card edge, brand header, tinted icon tiles, soft pill for the current page ---- */
+.ui-panel.ui-panel-position-left { border-radius: 0 26px 26px 0; overflow: hidden; border: 0 !important; }
+.ui-panel-display-overlay, .ui-panel-position-left.ui-panel-display-overlay { box-shadow: 0 0 44px rgba(15, 23, 42, 0.22) !important; }
+[data-theme='dark'] .ui-panel-display-overlay { box-shadow: 0 0 44px rgba(0, 0, 0, 0.6) !important; }
+.ui-panel-dismiss-open { background: rgba(8, 12, 24, 0.38); }
+.ui-panel .ui-panel-inner { padding: 26px 14px 24px !important; }
+.ui-panel .ui-listview { background: transparent !important; box-shadow: none !important; overflow: visible; }
+
+/* brand header: the same pin mark as the start page */
+.ui-panel .ui-listview > li.ui-li-divider.menu-title, .ui-panel .ui-listview > li.menu-title {
+  display: flex !important; align-items: center; gap: 14px; background: transparent !important; border: 0 !important;
+  padding: 2px 8px 22px !important; margin: 0 0 8px !important; border-bottom: 1px solid var(--border) !important;
+  color: var(--text) !important; font-size: 0.82rem !important; font-weight: 750 !important; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.ui-panel .ui-listview > li.menu-title::before {
+  content: ''; flex: none; width: 44px; height: 44px; border-radius: 15px; background-color: #0f172a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z' fill='%232dd4bf'/%3E%3Ccircle cx='10' cy='10' r='2.1' fill='none' stroke='%230f172a' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='10' r='2.1' fill='none' stroke='%230f172a' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-size: 26px 26px; background-position: center; background-repeat: no-repeat;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+.ui-panel .ui-listview > li { background: transparent !important; border: 0 !important; margin: 4px 0 !important; }
+.ui-panel .ui-listview > li > a.ui-btn {
+  position: relative; display: flex !important; align-items: center; height: 56px; min-height: 56px; margin: 0 !important;
+  padding: 0 14px 0 68px !important; border-radius: 18px !important; background: transparent !important;
+  color: var(--text) !important; font-size: 0.98rem !important; font-weight: 600 !important; text-align: left; letter-spacing: 0.005em;
+  box-shadow: none !important; border: 0 !important; transition: background-color 0.15s ease;
+}
+.ui-panel .ui-listview > li > a.ui-btn:active { background: var(--surface2) !important; }
+/* icon tile (drawn by ::before so the dark-mode icon inversion never touches it) + the icon itself on top (::after) */
+.ui-panel .ui-listview > li > a.ui-btn::before {
+  content: ''; position: absolute; left: 12px; top: 50%; margin-top: -19px; width: 38px; height: 38px;
+  border-radius: 13px; background: var(--surface2);
+}
+.ui-panel .ui-listview > li > a.ui-btn::after {
+  left: 12px !important; right: auto !important; top: 50% !important; margin: -19px 0 0 0 !important;
+  width: 38px !important; height: 38px !important; border-radius: 13px !important; background-color: transparent !important;
+  background-size: 18px 18px !important; background-position: center !important; background-repeat: no-repeat !important; opacity: 0.9;
+}
+/* the page you are on */
+.ui-panel .ui-listview > li > a.ui-btn.ui-btn-active {
+  background: var(--accent-soft) !important; color: var(--text) !important; font-weight: 700 !important; box-shadow: none !important;
+}
+.ui-panel .ui-listview > li > a.ui-btn.ui-btn-active::before { background: var(--accent); }
+.ui-panel .ui-listview > li > a.ui-btn.ui-btn-active::after { filter: invert(1) !important; opacity: 1; }
+[data-theme='dark'] .ui-panel .ui-listview > li > a.ui-btn.ui-btn-active::after { filter: none !important; }
+[data-theme='dark'] .ui-panel .ui-listview > li.menu-title::before { box-shadow: 0 0 0 1px var(--border), 0 6px 16px rgba(0, 0, 0, 0.35); }
+
+/* ---- side menu corners: the dim layer used to start at the panel's right edge (and sat above the panel), so the two
+   rounded corners showed the bare page colour as a light wedge. Now it spans the full width, behind the panel. ---- */
+.ui-panel-dismiss-open.ui-panel-dismiss-position-left { left: 0 !important; z-index: 1000 !important; }
+.ui-panel.ui-panel-position-left.ui-panel-display-overlay { z-index: 1001; }

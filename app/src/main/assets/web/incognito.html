@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Incognito</title>
+    <style>
+      @font-face { font-family: 'KL Sans'; src: url('fonts/PlusJakartaSans.ttf') format('truetype'); font-weight: 200 800; font-display: block; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; padding: 64px 24px 40px; color: #e8edf7; line-height: 1.55;
+        font-family: 'KL Sans', system-ui, sans-serif; word-spacing: 0.08em;
+        background: radial-gradient(64% 30% at 50% 24%, rgba(124, 92, 214, 0.17), transparent 72%), #0c0e15; /* halo behind the icon only: transparent at the top edge, so no seam under the address bar */
+      }
+      .wrap { max-width: 520px; margin: 0 auto; }
+      .mark { width: 92px; height: 92px; border-radius: 29px; margin: 0 auto 24px; background: #1e2230; border: 1px solid #2b3142; display: flex; align-items: center; justify-content: center; }
+      .mark svg { width: 50px; height: 50px; fill: #a78bfa; }
+      h1 { margin: 0 0 8px; text-align: center; font-size: 1.55rem; font-weight: 700; }
+      .sub { margin: 0 0 32px; text-align: center; color: #94a1b9; font-weight: 500; }
+      ul { margin: 0; padding: 0; list-style: none; }
+      li { padding: 16px 18px; margin-bottom: 10px; border-radius: 18px; background: #151925; border: 1px solid #2b3142; color: #c3cada; font-size: 0.94rem; font-weight: 500; }
+      li b { color: #e8edf7; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12,3C9.31,3 7.41,4.22 7.41,4.22L6,9H18L16.59,4.22C16.59,4.22 14.69,3 12,3M12,11C9.27,11 5.39,11.54 5.13,11.59C4.09,11.78 3,12.64 3,14C3,15.36 4.26,16 5,16C5.42,16 6.43,15.8 7.55,15.5C7.66,15.46 8.56,15.14 8.97,14.97C9.43,14.77 9.86,14.36 10.11,13.9C10.26,13.6 10.5,13 12,13C13.5,13 13.74,13.6 13.89,13.9C14.14,14.36 14.57,14.77 15.03,14.97C15.44,15.14 16.34,15.46 16.45,15.5C17.57,15.8 18.58,16 19,16C19.74,16 21,15.36 21,14C21,12.64 19.91,11.78 18.87,11.59C18.61,11.54 14.73,11 12,11M7,17A3,3 0 0,0 4,20A3,3 0 0,0 7,23A3,3 0 0,0 10,20A3,3 0 0,0 7,17M17,17A3,3 0 0,0 14,20A3,3 0 0,0 17,23A3,3 0 0,0 20,20A3,3 0 0,0 17,17Z" /></svg>
+      </div>
+      <h1>You've gone incognito</h1>
+      <p class="sub">A separate session, gone when you close it.</p>
+      <ul>
+        <li><b>Kept apart.</b> Cookies and site data stay separate from your normal tabs.</li>
+        <li><b>Wiped on close.</b> Closing the last incognito tab deletes all of it.</li>
+        <li><b>Still visible to others.</b> Your network and the sites you visit can still see your activity.</li>
+      </ul>
+    </div>
+  </body>
+</html>
